@@ -450,13 +450,13 @@
   // Each page renders the same DOM but reads data-pick-* off its parent <section>
   // to determine which day/time/week pills are selected.
   const SHOWS = [
-    { name: "The Great Gatsby", venue: "Orpheum Theatre", date: "Thu Jan 8 2026 · 7:00 PM", src: "assets/shows/orpheum_thegreatgatsby_showcard_720x405.jpg" },
-    { name: "Death Becomes Her", venue: "Orpheum Theatre", date: "Thu Jan 8 2026 · 7:00 PM", src: "assets/shows/orpheum_deathbecomesher_showcard_720x405.jpg" },
-    { name: "Maybe Happy Ending", venue: "Orpheum Theatre", date: "Thu Jan 8 2026 · 7:00 PM", src: "assets/shows/orpheum_maybehappyending_showcard_720x405.jpg" },
-    { name: "The Outsiders", venue: "Orpheum Theatre", date: "Thu Jan 8 2026 · 7:00 PM", src: "assets/shows/orpheum_theoutsiders_showcard_720x405.jpg" },
-    { name: "Buena Vista Social Club™", venue: "Golden Gate Theatre", date: "Thu Jan 8 2026 · 7:00 PM", src: "assets/shows/orpheum_buenavistasocialclub_showcard_720x405_a.jpg" },
-    { name: "Operation Mincemeat: A New Musical", venue: "Golden Gate Theatre", date: "Thu Jan 8 2026 · 7:00 PM", src: "assets/shows/orpheum_operationmincemeat_showcard_720x405.jpg" },
-    { name: "Oh, Mary!", venue: "Golden Gate Theatre", date: "Thu Jan 8 2026 · 7:00 PM", src: "assets/shows/curran_ohmary_showcard_720x405.jpg" },
+    { name: "The Great Gatsby", venue: "Orpheum Theatre", date: "April 27–May 16, 2027", src: "assets/shows/orpheum_thegreatgatsby_showcard_720x405.jpg" },
+    { name: "Death Becomes Her", venue: "Orpheum Theatre", date: "May 9–26, 2027", src: "assets/shows/orpheum_deathbecomesher_showcard_720x405.jpg" },
+    { name: "Maybe Happy Ending", venue: "Orpheum Theatre", date: "June 29–July 18, 2027", src: "assets/shows/orpheum_maybehappyending_showcard_720x405.jpg" },
+    { name: "The Outsiders", venue: "Orpheum Theatre", date: "December 9–27, 2026", src: "assets/shows/orpheum_theoutsiders_showcard_720x405.jpg" },
+    { name: "Buena Vista Social Club™", venue: "Golden Gate Theatre", date: "February 2–21, 2027", src: "assets/shows/orpheum_buenavistasocialclub_showcard_720x405_a.jpg" },
+    { name: "Operation Mincemeat: A New Musical", venue: "Golden Gate Theatre", date: "March 9–28, 2027", src: "assets/shows/orpheum_operationmincemeat_showcard_720x405.jpg" },
+    { name: "Hell’s Kitchen", venue: "Golden Gate Theatre", date: "August 2-18, 2027", src: "assets/shows/curran_ohmary_showcard_720x405.jpg" },
   ];
   const DAYS = ['Tue','Wed','Thu','Fri','Sat','Sun'];
   const TIMES = ['Matinee','Evening'];
@@ -522,7 +522,7 @@
       html += '<div class="dp-shows">';
       SHOWS.forEach(s => {
         html += `<div class="dp-show">
-          <div class="dp-show-img"><img src="${s.src}" alt="${s.name}" /></div>
+          <div class="dp-show-img${s.imgFit === 'contain' ? ' dp-show-img--contain' : ''}"><img src="${s.src}" alt="${s.name}" /></div>
           <div class="dp-show-name">${s.name}</div>
           <div class="dp-show-meta">${s.venue}<br/>${s.date}</div>
         </div>`;
