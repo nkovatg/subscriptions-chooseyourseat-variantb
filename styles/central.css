@@ -1326,6 +1326,11 @@
   .step.active .pin{background:var(--accent); border-color:var(--accent); color:#fff}
   .step.done .pin{background:var(--accent); border-color:var(--accent); color:#fff}
   .step.done + .step::before{background:var(--accent)}
+  /* Golden Gate (venue rail step 2): match subscription stepper purple while choosing seats */
+  .steps > .row > .step:nth-child(2).active .pin{
+    background:var(--purple); border-color:var(--purple); color:#fff;
+  }
+  .steps > .row > .step.done + .step.active::before{background:var(--purple)}
   .step .name{font-weight:700; font-size:12px; margin-top:2px}
   .step .shows{font-size:12px;}
   .step .sub{color:var(--muted); font-size:14px}

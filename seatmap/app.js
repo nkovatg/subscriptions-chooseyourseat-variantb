@@ -492,15 +492,19 @@ function __initSeatmapApp(){
     venue1Seats = [];
     venue1Tier = null;
 
-    // Reset stepper
-    const steps = document.querySelectorAll('.step');
+    // Reset venue rail (Orpheum → Golden Gate), not subscription/review .step nodes
+    const steps = document.querySelectorAll('.steps > .row > .step');
     if (steps[0]) {
       steps[0].classList.add('active');
       steps[0].classList.remove('done');
       const pin = steps[0].querySelector('.pin');
       if (pin) pin.textContent = '1';
     }
-    if (steps[1]) steps[1].classList.remove('active');
+    if (steps[1]) {
+      steps[1].classList.remove('active');
+      const pin2 = steps[1].querySelector('.pin');
+      if (pin2) pin2.textContent = '2';
+    }
 
     // Header matches Orpheum screen
     const occasionEl = document.querySelector('.occasion');
@@ -858,15 +862,19 @@ function __initSeatmapApp(){
   });
 
   function transitionToVenue2() {
-    // Stepper: mark step 1 done (checkmark), activate step 2
-    const steps = document.querySelectorAll('.step');
+    // Venue rail: mark Orpheum done (checkmark), activate Golden Gate (step 2)
+    const steps = document.querySelectorAll('.steps > .row > .step');
     if (steps[0]) {
       steps[0].classList.remove('active');
       steps[0].classList.add('done');
       const pin = steps[0].querySelector('.pin');
       if (pin) pin.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>`;
     }
-    if (steps[1]) steps[1].classList.add('active');
+    if (steps[1]) {
+      steps[1].classList.add('active');
+      const pin2 = steps[1].querySelector('.pin');
+      if (pin2) pin2.textContent = '2';
+    }
 
     // Update page header
     const occasionEl = document.querySelector('.occasion');
